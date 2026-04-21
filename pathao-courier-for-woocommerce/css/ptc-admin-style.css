@@ -1,0 +1,1954 @@
+/**
+ * Pathao Courier Admin Styles
+ * Modern, user-friendly design with Pathao brand colors
+ */
+
+/* ============================================
+   CSS VARIABLES (Design System)
+   ============================================ */
+:root {
+    --pathao-red: #ef4444;
+    --pathao-red-dark: #dc2626;
+    --pathao-red-light: #f87171;
+    --pathao-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --pathao-gradient-hover: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+    --pathao-success: #15803d;
+    --pathao-success-bg: #dcfce7;
+    --pathao-warning: #92400e;
+    --pathao-warning-bg: #fef3c7;
+    --pathao-gray-50: #f9fafb;
+    --pathao-gray-100: #f3f4f6;
+    --pathao-gray-200: #e5e7eb;
+    --pathao-gray-300: #d1d5db;
+    --pathao-gray-500: #6b7280;
+    --pathao-gray-700: #374151;
+    --pathao-gray-900: #1f2937;
+    --pathao-radius: 8px;
+    --pathao-radius-lg: 12px;
+    --pathao-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --pathao-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   MODAL STYLES (Fixed for WordPress Admin)
+   ============================================ */
+.pt_hms_order_modal {
+    display: none;
+    /* HIDDEN BY DEFAULT - only show when triggered */
+    position: fixed;
+    z-index: 999999;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: auto;
+    margin: 0;
+}
+
+/* Show modal when it has inline style display:block or display:flex */
+.pt_hms_order_modal[style*="display: block"],
+.pt_hms_order_modal[style*="display:block"],
+.pt_hms_order_modal[style*="display: flex"],
+.pt_hms_order_modal[style*="display:flex"],
+.pt_hms_order_modal.show {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.pt_hms_order_modal .modal-content {
+    background: white !important;
+    border-radius: 16px !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4) !important;
+    width: 95% !important;
+    max-width: 1200px !important;
+    /* Wider on large screens */
+    max-height: calc(100vh - 60px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 0 !important;
+    margin: auto !important;
+    animation: slideUp 0.3s ease !important;
+    position: relative !important;
+    border: none !important;
+}
+
+/* Extra large screens - even wider */
+@media (min-width: 1600px) {
+    .pt_hms_order_modal .modal-content {
+        max-width: 1400px !important;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1200px) and (max-width: 1599px) {
+    .pt_hms_order_modal .modal-content {
+        max-width: 1100px !important;
+    }
+}
+
+/* Medium screens */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .pt_hms_order_modal .modal-content {
+        max-width: 90% !important;
+    }
+}
+
+/* Small screens / Mobile */
+@media (max-width: 767px) {
+    .pt_hms_order_modal .modal-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+}
+
+.pt_hms_order_modal .modal-content h2 {
+    background: var(--pathao-gradient) !important;
+    color: white !important;
+    margin: 0 !important;
+    padding: 20px 60px 20px 25px !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.pt_hms_order_modal .modal-content h2::before {
+    content: "📦";
+    font-size: 20px;
+}
+
+.pt_hms_order_modal .close {
+    position: absolute !important;
+    right: 20px !important;
+    top: 18px !important;
+    color: white !important;
+    font-size: 28px !important;
+    cursor: pointer !important;
+    opacity: 0.9 !important;
+    transition: opacity 0.2s, transform 0.2s !important;
+    z-index: 11 !important;
+    line-height: 1 !important;
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.pt_hms_order_modal .close:hover {
+    opacity: 1 !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+    transform: scale(1.1) !important;
+}
+
+.pt_hms_order_modal hr {
+    display: none !important;
+}
+
+/* Order Info Section */
+.pt_hms_order_modal .order-info {
+    background: var(--pathao-gray-50);
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--pathao-gray-200);
+}
+
+.pt_hms_order_modal .order-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+    color: var(--pathao-gray-900);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pt_hms_order_modal .order-info h3::before {
+    content: "🛒";
+}
+
+.pt_hms_order_modal .order-info h4 {
+    margin: 15px 0 10px 0;
+    font-size: 14px;
+    color: var(--pathao-gray-700);
+}
+
+.pt_hms_order_modal .order-info p {
+    margin: 8px 0;
+    font-size: 14px;
+    color: var(--pathao-gray-700);
+}
+
+.pt_hms_order_modal .order-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pt_hms_order_modal .order-info li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    border: 1px solid var(--pathao-gray-200);
+}
+
+.pt_hms_order_modal .order-info li img {
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* Courier Settings Form */
+.pt_hms_order_modal .courier-settings {
+    padding: 20px 25px 30px;
+}
+
+.pt_hms_order_modal .row,
+.ptc-modal-bulk-order .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.pt_hms_order_modal .form-group,
+.ptc-modal-bulk-order .form-group {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.pt_hms_order_modal .form-group label,
+.ptc-modal-bulk-order .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pathao-gray-700);
+    margin-bottom: 6px;
+}
+
+.pt_hms_order_modal .form-group .form-input,
+.ptc-modal-bulk-order .form-group .form-input {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.pt_hms_order_modal input,
+.pt_hms_order_modal select,
+.pt_hms_order_modal textarea,
+.ptc-modal-bulk-order input,
+.ptc-modal-bulk-order select,
+.ptc-modal-bulk-order textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--pathao-gray-300);
+    border-radius: var(--pathao-radius);
+    font-size: 14px;
+    color: var(--pathao-gray-900);
+    background: white;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.pt_hms_order_modal input:focus,
+.pt_hms_order_modal select:focus,
+.pt_hms_order_modal textarea:focus,
+.ptc-modal-bulk-order input:focus,
+.ptc-modal-bulk-order select:focus,
+.ptc-modal-bulk-order textarea:focus {
+    border-color: var(--pathao-red);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    outline: none;
+}
+
+.pt_hms_order_modal input:disabled,
+.ptc-modal-bulk-order input:disabled {
+    background: var(--pathao-gray-100);
+    cursor: not-allowed;
+}
+
+.pt_hms_order_modal textarea,
+.ptc-modal-bulk-order textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Submit Button */
+.pt_hms_order_modal #ptc-submit-button {
+    background: var(--pathao-gradient) !important;
+    color: white !important;
+    border: none !important;
+    padding: 16px 32px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    border-radius: var(--pathao-radius-lg) !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35) !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    margin: 10px 30px 30px auto;
+    float: none !important;
+}
+
+.pt_hms_order_modal #ptc-submit-button::before {
+    content: "📦";
+    font-size: 18px;
+}
+
+.pt_hms_order_modal #ptc-submit-button:hover {
+    background: var(--pathao-gradient-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45) !important;
+}
+
+/* Loading State */
+#ptc-loading-img {
+    display: block;
+    margin: 40px auto;
+}
+
+/* Error Messages */
+.pt-field-error-message {
+    display: none;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ============================================
+   ORDERS LIST BUTTONS
+   ============================================ */
+.ptc-open-modal-button,
+.column-pathao .ptc-open-modal-button {
+    background: var(--pathao-gradient) !important;
+    color: white !important;
+    border: none !important;
+    padding: 8px 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25) !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap;
+}
+
+.ptc-open-modal-button:hover,
+.column-pathao .ptc-open-modal-button:hover {
+    background: var(--pathao-gradient-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35) !important;
+}
+
+/* Consignment Link */
+.column-pathao a.order-view {
+    color: var(--pathao-success);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.column-pathao a.order-view:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   BULK ACTION MODAL
+   ============================================ */
+#ptc-bulk-modal-overlay {
+    display: none;
+    /* HIDDEN BY DEFAULT - only show when triggered */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Show bulk modal when it has inline style display:block or display:flex */
+#ptc-bulk-modal-overlay[style*="display: block"],
+#ptc-bulk-modal-overlay[style*="display:block"],
+#ptc-bulk-modal-overlay[style*="display: flex"],
+#ptc-bulk-modal-overlay[style*="display:flex"],
+#ptc-bulk-modal-overlay.show {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.ptc-modal-bulk-order {
+    max-width: 1400px !important;
+    max-height: calc(100vh - 100px) !important;
+}
+
+.ptc-modal-bulk-order .ptc-modal-header {
+    border-radius: 16px 16px 0 0;
+}
+
+/* Bulk Modal Body */
+.ptc-bulk-body {
+    flex: 1;
+    padding: 24px 32px;
+    overflow: auto;
+    min-height: 500px;
+}
+
+/* Handsontable Container */
+.ptc-hot-container {
+    width: 100%;
+    min-height: 350px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--pathao-gray-200);
+}
+
+/* Handsontable Styling */
+.ptc-hot-container .handsontable {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.ptc-hot-container .htCore th {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+    color: var(--pathao-gray-700) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 8px 10px !important;
+    border-color: var(--pathao-gray-200) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.ptc-hot-container .htCore td {
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    border-color: var(--pathao-gray-100) !important;
+    background: white !important;
+    vertical-align: middle !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    height: 40px !important;
+    max-height: 40px !important;
+}
+
+/* Row headers (serial numbers) - must match td height */
+.ptc-hot-container .htCore th.ht_clone_left,
+.ptc-hot-container .htCore tbody th {
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--pathao-gray-500) !important;
+    background: var(--pathao-gray-50) !important;
+    border-color: var(--pathao-gray-200) !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+.ptc-hot-container .htCore tr:hover td {
+    background: #fef2f2 !important;
+}
+
+.ptc-hot-container .htCore td.current {
+    background: #fef2f2 !important;
+    border: 2px solid var(--pathao-red) !important;
+}
+
+.ptc-hot-container .htCore td.area {
+    background: rgba(239, 68, 68, 0.08) !important;
+}
+
+/* Handsontable Dropdown Styling - Fix overflow issues */
+.ptc-hot-container .htAutocompleteArrow {
+    color: var(--pathao-gray-500);
+}
+
+.ptc-hot-container .handsontableInput {
+    padding: 8px 10px !important;
+    font-size: 14px !important;
+    border: 2px solid var(--pathao-red) !important;
+    border-radius: 4px !important;
+}
+
+/* Dropdown list container - appears as overlay */
+.htDropdownMenu,
+.handsontable.listbox,
+.htAutocomplete .htCore {
+    z-index: 9999999 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    border: 1px solid var(--pathao-gray-200) !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+/* Dropdown items styling */
+.handsontable.listbox .ht_clone_top,
+.handsontable.listbox tr td {
+    background: white !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    border: none !important;
+}
+
+.handsontable.listbox tr:hover td,
+.handsontable.listbox tr.current td {
+    background: #fef2f2 !important;
+    color: var(--pathao-red) !important;
+}
+
+/* Autocomplete dropdown wrapper */
+.handsontableInputHolder {
+    z-index: 9999999 !important;
+}
+
+/* Alignment Utilities */
+.htCenter {
+    text-align: center !important;
+}
+
+.htMiddle {
+    vertical-align: middle !important;
+}
+
+.ptc-hot-container .htCore td.htCenter {
+    text-align: center !important;
+}
+
+.ptc-hot-container .htCore td.htMiddle {
+    vertical-align: middle !important;
+}
+
+/* Preload Section */
+.ptc-bulk-preload-section {
+    text-align: center;
+    padding: 60px 40px;
+    background: var(--pathao-gray-50);
+}
+
+.ptc-preload-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ptc-preload-message p {
+    font-size: 16px;
+    color: var(--pathao-gray-700);
+    margin: 0;
+}
+
+.ptc-progress-container {
+    margin-top: 24px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ptc-progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--pathao-gray-700);
+}
+
+.ptc-progress-percent {
+    color: var(--pathao-red);
+}
+
+/* Response List */
+.ptc-response-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.ptc-response-list li {
+    padding: 12px 16px;
+    border-radius: var(--pathao-radius);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.ptc-response-list li[style*="color: #00a32a"],
+.ptc-response-list li[style*="color:#00a32a"] {
+    background: var(--pathao-success-bg) !important;
+    color: var(--pathao-success) !important;
+    border-left: 4px solid var(--pathao-success);
+}
+
+.ptc-response-list li[style*="color:#d33"],
+.ptc-response-list li[style*="color: #d33"] {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border-left: 4px solid #dc2626;
+}
+
+/* Cancel Button - Same for both modals */
+#ptc-modal-footer .button,
+#ptc-modal-footer #ptc-close-modal,
+#ptc-modal-footer #modal-cancel {
+    padding: 12px 28px !important;
+    border-radius: var(--pathao-radius) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    background: white !important;
+    border: 2px solid var(--pathao-gray-300) !important;
+    color: var(--pathao-gray-700) !important;
+}
+
+#ptc-modal-footer #ptc-close-modal:hover,
+#ptc-modal-footer #modal-cancel:hover {
+    border-color: var(--pathao-red) !important;
+    color: var(--pathao-red) !important;
+    background: #fef2f2 !important;
+}
+
+/* Confirm Button - Same for both modals */
+#ptc-modal-footer #ptc-submit-button,
+#ptc-modal-footer #modal-confirm {
+    background: var(--pathao-gradient) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    padding: 12px 32px !important;
+    border-radius: var(--pathao-radius) !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Remove the extra truck emoji - button already has one */
+#ptc-modal-footer #ptc-submit-button::before,
+#ptc-modal-footer #modal-confirm::before {
+    content: none;
+}
+
+#ptc-modal-footer #ptc-submit-button:hover,
+#ptc-modal-footer #modal-confirm:hover {
+    background: var(--pathao-gradient-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4) !important;
+}
+
+/* ============================================
+   GENERAL ADMIN IMPROVEMENTS
+   ============================================ */
+
+/* Status Pills */
+.pathao-status-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.pathao-status-pill.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.pathao-status-pill.delivered {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pathao-status-pill.failed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Preload Progress */
+#preload-progress-container,
+#ptc-bulk-preload-progress {
+    background: var(--pathao-gray-50);
+    border: 1px solid var(--pathao-gray-200);
+    border-radius: var(--pathao-radius);
+    padding: 15px;
+    margin-top: 15px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 782px) {
+    .pt_hms_order_modal .modal-content {
+        max-height: 90vh;
+        margin: 10px;
+    }
+
+    .pt_hms_order_modal .row {
+        grid-template-columns: 1fr;
+    }
+
+    .pt_hms_order_modal .order-info,
+    .pt_hms_order_modal .courier-settings {
+        padding: 15px 20px;
+    }
+
+    .pt_hms_order_modal #ptc-submit-button {
+        width: calc(100% - 40px);
+        margin: 10px 20px 20px;
+    }
+
+    .pathao-admin-wrap {
+        padding: 20px;
+        margin: 20px 10px;
+    }
+}
+
+/* ============================================
+   ADMIN PAGE WRAPPER
+   ============================================ */
+.pathao-admin-wrap {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: var(--pathao-radius-lg);
+    box-shadow: var(--pathao-shadow-lg);
+    max-width: 900px;
+    margin: 30px auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    box-sizing: border-box;
+}
+
+/* Header Section */
+.pathao-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--pathao-gray-100);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.pathao-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--pathao-gray-900);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pathao-header .pathao-logo {
+    height: 36px;
+}
+
+.pathao-header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* ============================================
+   CARDS / SECTIONS
+   ============================================ */
+.pathao-card {
+    background: var(--pathao-gray-50);
+    border: 1px solid var(--pathao-gray-200);
+    border-radius: var(--pathao-radius);
+    padding: 25px;
+    margin-bottom: 25px;
+    transition: all 0.2s ease-in-out;
+}
+
+.pathao-card:hover {
+    border-color: var(--pathao-gray-300);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+.pathao-card h2,
+.pathao-card-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: var(--pathao-gray-900);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--pathao-gray-200);
+}
+
+.pathao-card h2 .dashicons,
+.pathao-card-title .dashicons {
+    color: var(--pathao-red);
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+}
+
+.pathao-card-description {
+    color: var(--pathao-gray-500);
+    font-size: 14px;
+    margin: -10px 0 20px 0;
+}
+
+/* ============================================
+   FORM FIELDS
+   ============================================ */
+.pathao-field-group {
+    margin-bottom: 20px;
+}
+
+.pathao-field-group:last-child {
+    margin-bottom: 0;
+}
+
+.pathao-field-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--pathao-gray-700);
+    font-size: 14px;
+}
+
+.pathao-field-group small {
+    display: block;
+    color: var(--pathao-gray-500);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.pathao-input,
+.pathao-select,
+.pathao-textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--pathao-gray-300);
+    border-radius: var(--pathao-radius);
+    font-size: 14px;
+    color: var(--pathao-gray-900);
+    background-color: #fff;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.pathao-input:focus,
+.pathao-select:focus,
+.pathao-textarea:focus {
+    border-color: var(--pathao-red);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    outline: none;
+}
+
+.pathao-input:disabled {
+    background-color: var(--pathao-gray-100);
+    cursor: not-allowed;
+}
+
+.pathao-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Field row (multiple fields side by side) */
+.pathao-field-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.pathao-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--pathao-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.pathao-btn-primary,
+.pathao-save-btn {
+    background: var(--pathao-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.pathao-btn-primary:hover,
+.pathao-save-btn:hover {
+    background: var(--pathao-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+}
+
+.pathao-btn-primary:active,
+.pathao-save-btn:active {
+    transform: translateY(0);
+}
+
+.pathao-save-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 40px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.pathao-btn-secondary {
+    background: var(--pathao-gray-900);
+    color: white;
+}
+
+.pathao-btn-secondary:hover {
+    background: var(--pathao-gray-700);
+}
+
+.pathao-btn-outline {
+    background: transparent;
+    border: 2px solid var(--pathao-gray-300);
+    color: var(--pathao-gray-700);
+}
+
+.pathao-btn-outline:hover {
+    border-color: var(--pathao-red);
+    color: var(--pathao-red);
+}
+
+.pathao-btn-success {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+}
+
+.pathao-btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+.pathao-btn-lg {
+    padding: 16px 32px;
+    font-size: 16px;
+}
+
+/* ============================================
+   ALERTS / NOTICES
+   ============================================ */
+.pathao-alert {
+    padding: 16px 20px;
+    border-radius: var(--pathao-radius);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pathao-alert-success {
+    background: var(--pathao-success-bg);
+    border: 1px solid #bbf7d0;
+    color: var(--pathao-success);
+}
+
+.pathao-alert-warning {
+    background: var(--pathao-warning-bg);
+    border: 1px solid #fcd34d;
+    color: var(--pathao-warning);
+}
+
+.pathao-alert-error {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.pathao-alert-info {
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+}
+
+.pathao-alert .dashicons {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ============================================
+   TOGGLE SWITCH
+   ============================================ */
+.pathao-toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+}
+
+.pathao-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.pathao-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--pathao-gray-300);
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.pathao-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.pathao-toggle input:checked+.pathao-toggle-slider {
+    background: var(--pathao-gradient);
+}
+
+.pathao-toggle input:checked+.pathao-toggle-slider:before {
+    transform: translateX(22px);
+}
+
+/* ============================================
+   TABS
+   ============================================ */
+.pathao-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--pathao-gray-200);
+    margin-bottom: 30px;
+}
+
+.pathao-tab {
+    padding: 12px 24px;
+    font-weight: 600;
+    color: var(--pathao-gray-500);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s ease;
+}
+
+.pathao-tab:hover {
+    color: var(--pathao-gray-700);
+}
+
+.pathao-tab.active {
+    color: var(--pathao-red);
+    border-bottom-color: var(--pathao-red);
+}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.pathao-progress {
+    background: var(--pathao-gray-200);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.pathao-progress-bar {
+    height: 100%;
+    background: var(--pathao-gradient);
+    transition: width 0.3s ease;
+}
+
+/* ============================================
+   BADGE / TAGS
+   ============================================ */
+.pathao-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 20px;
+}
+
+.pathao-badge-success {
+    background: var(--pathao-success-bg);
+    color: var(--pathao-success);
+}
+
+.pathao-badge-warning {
+    background: var(--pathao-warning-bg);
+    color: var(--pathao-warning);
+}
+
+.pathao-badge-error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.pathao-badge-info {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* ============================================
+   WORDPRESS INTEGRATION OVERRIDES
+   ============================================ */
+/* Style WordPress submit button */
+.pathao-admin-wrap .submit input[type="submit"],
+.pathao-admin-wrap #submit {
+    background: var(--pathao-gradient) !important;
+    color: white !important;
+    border: none !important;
+    padding: 14px 40px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    border-radius: var(--pathao-radius) !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+    transition: all 0.2s ease !important;
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+}
+
+.pathao-admin-wrap .submit input[type="submit"]:hover,
+.pathao-admin-wrap #submit:hover {
+    background: var(--pathao-gradient-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 15px rgba(220, 38, 38, 0.4) !important;
+}
+
+/* Style WordPress form-table */
+.pathao-admin-wrap .form-table th {
+    font-weight: 600;
+    color: var(--pathao-gray-700);
+    padding: 15px 10px 15px 0;
+}
+
+.pathao-admin-wrap .form-table td {
+    padding: 15px 0;
+}
+
+.pathao-admin-wrap .form-table input[type="text"],
+.pathao-admin-wrap .form-table input[type="password"],
+.pathao-admin-wrap .form-table input[type="number"],
+.pathao-admin-wrap .form-table select {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid var(--pathao-gray-300);
+    border-radius: var(--pathao-radius);
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.pathao-admin-wrap .form-table input:focus,
+.pathao-admin-wrap .form-table select:focus {
+    border-color: var(--pathao-red);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    outline: none;
+}
+
+/* WordPress card override for existing pages */
+.wrap>.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: var(--pathao-radius-lg);
+    box-shadow: var(--pathao-shadow);
+    max-width: 800px;
+    border: 1px solid var(--pathao-gray-200);
+}
+
+.wrap>.card h2 {
+    margin-top: 0;
+    color: var(--pathao-gray-900);
+    font-weight: 600;
+}
+
+/* Button overrides for WP buttons in Pathao pages */
+.wrap .button.pathao-styled {
+    background: var(--pathao-gradient) !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    border-radius: var(--pathao-radius) !important;
+}
+
+.wrap .button.pathao-styled:hover {
+    background: var(--pathao-gradient-hover) !important;
+}
+
+/* ============================================
+   TOAST NOTIFICATIONS
+   ============================================ */
+.ptc-toast-container {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ptc-toast {
+    min-width: 320px;
+    max-width: 420px;
+    padding: 16px 20px;
+    border-radius: var(--pathao-radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+}
+
+.ptc-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ptc-toast-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.ptc-toast-content {
+    flex: 1;
+}
+
+.ptc-toast-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.ptc-toast-message {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ptc-toast-close {
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    font-size: 18px;
+}
+
+.ptc-toast-close:hover {
+    opacity: 1;
+}
+
+/* Success Toast */
+.ptc-toast-success {
+    border-left: 4px solid var(--pathao-success);
+}
+
+.ptc-toast-success .ptc-toast-icon {
+    background: var(--pathao-success-bg);
+    color: var(--pathao-success);
+}
+
+.ptc-toast-success .ptc-toast-title {
+    color: var(--pathao-success);
+}
+
+/* Error Toast */
+.ptc-toast-error {
+    border-left: 4px solid #dc2626;
+}
+
+.ptc-toast-error .ptc-toast-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.ptc-toast-error .ptc-toast-title {
+    color: #dc2626;
+}
+
+/* Warning Toast */
+.ptc-toast-warning {
+    border-left: 4px solid #f59e0b;
+}
+
+.ptc-toast-warning .ptc-toast-icon {
+    background: var(--pathao-warning-bg);
+    color: #f59e0b;
+}
+
+/* Info Toast */
+.ptc-toast-info {
+    border-left: 4px solid #2563eb;
+}
+
+.ptc-toast-info .ptc-toast-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Ensure WordPress admin footer stays at bottom */
+.pathao-admin-wrap {
+    /* Ensure the wrap doesn't cause layout issues */
+    position: relative;
+    z-index: 1;
+}
+
+/* Fix WordPress footer positioning */
+#wpfooter {
+    position: relative !important;
+    z-index: 0;
+}
+
+/* ============================================
+   NEW SINGLE ORDER MODAL STYLES
+   ============================================ */
+
+/* Modal Overlay */
+.ptc-modal-overlay {
+    position: fixed;
+    top: 32px;
+    /* Offset for WP admin bar */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(100% - 32px);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+/* Modal Container */
+.ptc-modal-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 1000px;
+    max-height: calc(100vh - 100px);
+    /* More breathing room from top and bottom */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease;
+}
+
+/* Modal Header */
+.ptc-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+    color: #1e293b;
+    flex-shrink: 0;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.ptc-modal-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ptc-modal-logo img {
+    height: 32px;
+    /* Keep original Pathao colors - do not invert */
+}
+
+.ptc-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pathao-red);
+    letter-spacing: -0.3px;
+}
+
+.ptc-modal-close {
+    background: rgba(239, 68, 68, 0.1);
+    border: none;
+    color: var(--pathao-red);
+    font-size: 24px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    line-height: 1;
+}
+
+.ptc-modal-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: scale(1.1);
+}
+
+/* Order Summary Bar */
+.ptc-order-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 16px 24px;
+    background: var(--pathao-gray-50);
+    border-bottom: 1px solid var(--pathao-gray-200);
+    flex-shrink: 0;
+}
+
+.ptc-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ptc-summary-label {
+    font-size: 11px;
+    color: var(--pathao-gray-500);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.ptc-summary-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pathao-gray-900);
+}
+
+.ptc-summary-value.ptc-highlight {
+    color: var(--pathao-red);
+}
+
+/* Loading Image - Centered Overlay */
+.ptc-loading-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 80px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* Container needs relative positioning for loader overlay */
+.ptc-modal-container {
+    position: relative;
+}
+
+/* Modal Body */
+.ptc-modal-body {
+    padding: 28px 32px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Form Sections */
+.ptc-form-section {
+    margin-bottom: 24px;
+}
+
+.ptc-form-section:last-child {
+    margin-bottom: 0;
+}
+
+.ptc-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pathao-gray-700);
+    margin: 0 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--pathao-gray-200);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Form Grid */
+.ptc-form-grid {
+    display: grid;
+    gap: 16px;
+}
+
+/* Ensure inputs fill the grid cell */
+.ptc-form-grid input,
+.ptc-form-grid select,
+.ptc-form-grid textarea {
+    max-width: 100% !important;
+    width: 100%;
+}
+
+.ptc-form-grid+.ptc-form-grid {
+    margin-top: 15px;
+}
+
+.ptc-grid-1 {
+    grid-template-columns: 1fr;
+    margin-top: 8px;
+}
+
+.ptc-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ptc-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.ptc-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Form Group Styling */
+.ptc-form-grid .form-group {
+    margin: 0;
+}
+
+.ptc-form-grid .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pathao-gray-700);
+    margin-bottom: 6px;
+}
+
+.ptc-form-grid .form-group input,
+.ptc-form-grid .form-group select,
+.ptc-form-grid .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--pathao-gray-300);
+    border-radius: var(--pathao-radius);
+    font-size: 14px;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+.ptc-form-grid .form-group input:focus,
+.ptc-form-grid .form-group select:focus,
+.ptc-form-grid .form-group textarea:focus {
+    border-color: var(--pathao-red);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    outline: none;
+}
+
+.ptc-form-grid .form-group textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+/* Modal Footer */
+.ptc-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    background: var(--pathao-gray-50);
+    border-top: 1px solid var(--pathao-gray-200);
+    flex-shrink: 0;
+}
+
+/* Buttons */
+.ptc-btn {
+    padding: 12px 28px;
+    border-radius: var(--pathao-radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.ptc-btn-secondary {
+    background: white;
+    border: 2px solid var(--pathao-gray-300);
+    color: var(--pathao-gray-700);
+}
+
+.ptc-btn-secondary:hover {
+    border-color: var(--pathao-red);
+    color: var(--pathao-red);
+    background: #fef2f2;
+}
+
+.ptc-btn-primary {
+    background: var(--pathao-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.ptc-btn-primary:hover {
+    background: var(--pathao-gradient-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+}
+
+/* ============================================
+   RESPONSIVE STYLES FOR SINGLE ORDER MODAL
+   ============================================ */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+    .ptc-modal-overlay {
+        padding: 10px;
+    }
+
+    .ptc-modal-container {
+        max-width: 100%;
+        max-height: calc(100vh - 20px);
+    }
+
+    .ptc-modal-header {
+        padding: 12px 16px;
+    }
+
+    .ptc-modal-title {
+        font-size: 16px;
+    }
+
+    .ptc-order-summary {
+        padding: 12px 16px;
+        gap: 12px;
+    }
+
+    .ptc-summary-item {
+        flex: 1 1 calc(50% - 6px);
+        min-width: 80px;
+    }
+
+    .ptc-modal-body {
+        padding: 16px;
+    }
+
+    .ptc-grid-2,
+    .ptc-grid-3,
+    .ptc-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ptc-modal-footer {
+        padding: 12px 16px;
+    }
+
+    .ptc-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .ptc-modal-overlay {
+        padding: 0;
+    }
+
+    .ptc-modal-container {
+        border-radius: 0;
+        max-height: 100vh;
+        height: 100vh;
+    }
+
+    .ptc-modal-header {
+        border-radius: 0;
+    }
+
+    .ptc-order-summary {
+        gap: 8px;
+    }
+
+    .ptc-summary-item {
+        flex: 1 1 calc(50% - 4px);
+    }
+
+    .ptc-grid-2,
+    .ptc-grid-3,
+    .ptc-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .ptc-section-title {
+        font-size: 13px;
+    }
+
+    .ptc-modal-footer {
+        flex-direction: column;
+    }
+
+    .ptc-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ============================================
+   SLIDE NOTIFICATION (Toast)
+   ============================================ */
+.ptc-notification-container {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ptc-notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    animation: slideInRight 0.4s ease;
+    min-width: 280px;
+    max-width: 400px;
+}
+
+.ptc-notification-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.ptc-notification-error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.ptc-notification-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.ptc-notification-content {
+    flex: 1;
+}
+
+.ptc-notification-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+.ptc-notification-message {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.ptc-notification-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 18px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.ptc-notification-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+.ptc-notification.hide {
+    animation: slideOutRight 0.3s ease forwards;
+}
+
+/* ============================================
+   ORDER ITEMS DISPLAY
+   ============================================ */
+.ptc-order-items-container {
+    padding: 0 28px 20px;
+    margin-top: 20px;
+    border-bottom: 1px solid var(--pathao-gray-200);
+}
+
+.ptc-order-items-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pathao-gray-500);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ptc-order-items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: #f8f5ff;
+    border: 2px solid #e9e0ff;
+    border-radius: 8px;
+}
+
+.ptc-order-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.ptc-order-item-image {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--pathao-gray-200);
+}
+
+.ptc-order-item-details {
+    font-size: 13px;
+    color: var(--pathao-gray-700);
+}
+
+.ptc-order-item-name {
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.ptc-order-item-meta {
+    font-size: 12px;
+    color: var(--pathao-gray-500);
+}
+
+.ptc-order-item-link {
+    color: var(--pathao-red);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.ptc-order-item-link:hover {
+    text-decoration: underline;
+}
